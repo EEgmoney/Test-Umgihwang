@@ -9,6 +9,12 @@ public class Cmera : MonoBehaviour
 
     public GameObject subScreen;
 
+    public bool isForceScrollX = false;     // X축 강제 스크롤 플래그
+    public float forceScrollSpeedX = 0.5f;  // 1초간 움직일 X축 거리
+    public bool isForceScrollY = false;     // Y축 강제 스크롤 플래그
+    public float forceScrollSpeedY = 0.5f;  // 1초간 움직일 Y축 거리
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,7 +43,20 @@ public class Cmera : MonoBehaviour
             x = rightLimit;
         }
 
+        if (isForceScrollX)
+        {
+            // 강제 스크롤 적용
+            x = transform.position.x + (forceScrollSpeedX * Time.deltaTime);
+        }
+
+
         // 세로방향 동기화
+        if (isForceScrollY)
+        {
+            // 강제 스크롤 적용
+            y = transform.position.y + (forceScrollSpeedY * Time.deltaTime);
+        }
+
         // 위아래 끝에 이동 제한 적용
         if (y < bottomLimit)
         {

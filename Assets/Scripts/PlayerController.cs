@@ -22,6 +22,8 @@ public class PlayerController : MonoBehaviour
 
     public static string gameState = "playing"; // 게임 상태
 
+    public int score = 0; // 점수
+
     private void Start()
     {
         // 스크립트가 있는 게임 오브젝트의 Rigidbody2D 컴포넌트를 가져와 rbody 변수에 할당
@@ -121,13 +123,23 @@ public class PlayerController : MonoBehaviour
         {
             Goal();
         }
-        else
+        else if (collision.gameObject.tag == "Dead")
         {
-            if (collision.gameObject.tag == "Dead")
-            {
                 GameOver();
-            }
         }
+
+        else if (collision.gameObject.tag == "ScoreItem")
+        {
+            // 점수 아이템
+            // ItemData 가져오기
+            ItemData item = collision.gameObject.GetComponent<ItemData>();
+            // 점수 얻기
+            score = item.value;
+            // 아이템 제거
+            Destroy(collision.gameObject);
+            Debug.Log("점수: " + score);
+        }
+
     }
 
     public void Goal()
@@ -155,4 +167,6 @@ public class PlayerController : MonoBehaviour
         Rigidbody2D rbody = GetComponent<Rigidbody2D>();
         rbody.linearVelocity = new Vector2(0.0f, 0.0f); // 속도 0으로 강제 정지
     }
+
+
 }
